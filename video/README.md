@@ -17,3 +17,8 @@ Generated files are git-ignored. To rebuild video 01 from a fresh clone, inside 
 
 Video 02 (`Semanas`) needs no textures: run steps 1, 3 (with `02-semanas-de-vida`) and 4, then
 `python scripts/sonido02.py`, render the `Semanas` composition and export it.
+
+Video 03 (`Quien`): install the font files `barlow-condensed-latin-{600,700}-normal.woff2` (OFL, from
+`@fontsource/barlow-condensed`) in `public/gen/`, run `python scripts/bolsa.py`, then
+`python scripts/voz.py MODEL_DIR ef_dora 03-quien-te-habla` and `python scripts/sonido03.py`, render `Quien` and
+export it. The cover is the still `QuienPortada`.

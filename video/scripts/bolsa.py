@@ -60,7 +60,7 @@ for s in (0, 1):
             if keep[j, i] and keep[j+1, i] and keep[j, i+1] and keep[j+1, i+1]:
                 a, b, c, d = idx(s, j, i), idx(s, j, i+1), idx(s, j+1, i), idx(s, j+1, i+1)
                 tri += [a, b, c, b, d, c] if s == 0 else [a, c, b, b, c, d]
-for n, (seed, steps, slump, lean) in enumerate([(4, 330, .24, .10), (11, 520, 1.0, -.5)]):
+for n, (seed, steps, slump, lean) in enumerate([(4, 330, .24, .10)]):
     P = simulate(seed, steps, slump, lean)
     print(n, "size", np.ptp(P[:, keep], axis=(0, 1)).round(2), "finite", np.isfinite(P).all())
     uv = np.stack([np.stack([u, v], -1)] * 2)

@@ -1,10 +1,14 @@
 export const TOTAL_S = 55;
 export const REVEAL = 46;
+/** The bag touches the floor of the trench. */
+export const FLOOR_AT = 35.4;
+/** Back to the calm surface: the start of the video again. */
+export const CALM = 53.6;
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const ease = (x: number) => { const u = clamp(x); return u * u * (3 - 2 * u); };
 
 /** [second, metres]. The fall slows down at every stop and speeds up between them. */
-const KEYS: [number, number][] = [[0.35, 0], [4, 10], [6.4, 24], [9, 60], [11, 332], [16.6, 332], [18.6, 1000], [19.8, 1010], [21.6, 3800], [25.2, 3800], [27.4, 8336], [31.4, 8336], [35.3, 10898]];
+const KEYS: [number, number][] = [[0.4, 0], [4.2, 10], [6.6, 30], [9, 150], [10.8, 332], [15.6, 332], [17.6, 1000], [19.4, 1000], [21.6, 3800], [25, 3800], [27.3, 8336], [31.2, 8336], [35.35, 10898]];
 export const depthAt = (t: number) => {
   if (t <= KEYS[0][0]) return 0;
   for (let i = 1; i < KEYS.length; i++) {

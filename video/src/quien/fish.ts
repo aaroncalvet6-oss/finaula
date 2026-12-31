@@ -1,7 +1,7 @@
 import { actor } from "./water";
 /** 29-35 s. Hadal snailfish: small, pale, no scales, see-through fins. */
 const map = /* glsl */ `
-uniform vec3 uPos; uniform vec3 uTurn; uniform vec2 uLook;
+uniform vec3 uPos; uniform vec3 uTurn; uniform vec2 uLook; uniform float uSeen;
 vec3 local(vec3 p){ p-=uPos; p.xz=rot(uTurn.y)*p.xz; p.yz=rot(uTurn.x)*p.yz; p.xy=rot(uTurn.z)*p.xy; 
   float b=max(0.,.25-p.z); p.x+=.105*b*sin(b*2.1-uT*3.4)+.10*b*b*sin(uT*.6+.5); return p; }
 float bodyD(vec3 p){
@@ -34,6 +34,6 @@ vec3 shade(vec3 w,vec3 rd,float t,vec3 bg){
   if(dE<.004){ vec2 v=e.xy-uLook*vec2(sign(p.x),1.); c=mix(vec3(.10,.13,.16),vec3(.002),smoothstep(.040,.034,length(v)))*(wr+.3); c+=smoothstep(.965,.99,dot(reflect(rd,n),normalize(L+vec3(0.,.2,-.4))))*1.5; }
   else { c*=mix(.45,1.,smoothstep(.0,.03,dE)); }
   if(dF<dB && dE>.004){ float rays=.5+.5*sin(p.z<.0?p.z*95.:atan(p.y+.1,abs(p.x)-.25)*40.); c=mix(bg*1.2+vec3(.010,.022,.03),c*vec3(.85,.95,1.05),.16+.26*smoothstep(.35,1.,rays)); }
-  return c;
+  return mix(bg,c,uSeen);
 }`;
 export const FISH = actor(map, shade, { near: 0.8, far: 9, steps: 100, snow: "vec3(.4,.65,.75)*snow(q,.22)" });

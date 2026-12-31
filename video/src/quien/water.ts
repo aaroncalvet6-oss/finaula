@@ -82,6 +82,7 @@ vec3 ray(vec2 q){ vec3 r=normalize(vec3(q,1.9)); r.xy=rot(uRoll)*r.xy; r.yz=rot(
 
 /** 0-4 s: through the surface. Seen from above first, then from below with bubbles. */
 export const SURFACE = /* glsl */ `
+uniform float uH;
 float wave(vec2 p){ float s=0.,a=.5; for(int i=0;i<5;i++){ p=rot(.9)*p; s+=a*(1.-abs(2.*n2(p+vec2(uT*.55,uT*.3)*(1.+float(i)*.35))-1.)); p*=1.95; a*=.47; } return s; }
 vec3 waveN(vec2 p,float k){ float e=.03; float h=wave(p); return normalize(vec3((h-wave(p+vec2(e,0.)))*k,e*1.0,(h-wave(p+vec2(0.,e)))*k)); }
 vec3 skyc(vec3 d){ float s=max(dot(d,normalize(vec3(.12,.62,.77))),0.);
@@ -94,8 +95,11 @@ vec3 below(vec3 rd,vec2 q){
     vec3 s = dot(r,r)>.1 ? skyc(r)*vec3(.20,.62,.74) : mix(vec3(.01,.22,.36),vec3(.05,.45,.60),pow(max(0.,1.-n.y)*3.,.7));
     c=mix(c,s,fog*smoothstep(.02,.16,rd.y));
   }
-  return c;
+  return mix(c,water(rd),smoothstep(2.6,4.1,uT));
 }
+// Calm sea from just above it.
+vec3 above(vec3 rd){ if(rd.y>-.004) return skyc(rd)*vec3(.55,.8,.95); float t=uH/-rd.y; vec2 p=rd.xz*t; vec3 n=waveN(p*.55+3.,.075/(1.+t*.05)); vec3 r=reflect(rd,n); r.y=abs(r.y);
+  float f=.03+.97*pow(1.-max(dot(n,-rd),0.),5.); vec3 deep=mix(vec3(.004,.10,.17),vec3(.02,.36,.45),pow(max(0.,1.-n.y)*7.,.8)+.25*exp(-t*.2)); return mix(mix(deep,min(skyc(r),vec3(2.2))*vec3(.55,.8,.95),f),skyc(vec3(rd.x,.02,rd.z))*vec3(.5,.78,.9),1.-exp(-t*.012)); }
 vec4 bubbles(vec2 q,float amt){
   vec3 c=vec3(0.); float al=0.;
   for(int i=0;i<6;i++){
@@ -110,13 +114,14 @@ vec4 bubbles(vec2 q,float amt){
   return vec4(c,al);
 }
 void main(){
-  vec2 q=screen(); vec3 rd=ray(q); vec3 c;
-  c=below(rd,q)*.8+shafts(q)*.35;
-  float a=exp(-max(uT-.4,0.)*.62);
+  vec2 q=screen(); vec3 rd=ray(q); vec3 c; float k=smoothstep(2.6,4.1,uT);
+  if(uH>0.){ outColor=vec4(finish(above(rd),q),1.); return; }
+  c=below(rd,q)*mix(.8,1.,k)+shafts(q)*mix(.35,.8,k)+vec3(.5,.95,1.)*snow(q,.35*k);
+  float a=exp(-max(uT-.4,0.)*.62)*(1.-k);
   // Cloud of foam left by the splash, opening up and away.
   vec2 f=q-vec2(.05,.25+uT*.12); float cl=fbm(f*4.+vec2(0.,-uT*1.2))*1.2-length(f*vec2(.9,.75))*mix(.55,1.5,smoothstep(.4,3.,uT));
-  c=mix(c,vec3(.75,1.05,1.1),smoothstep(.0,.8,cl)*a*.6);
-  vec4 b=bubbles(q,mix(.35,1.,a)); c=mix(c,b.rgb,b.a);
+  c=mix(c,vec3(.75,1.05,1.1),clamp(smoothstep(.0,.8,cl)*a*.6+smoothstep(.75,.40,uT)*(.55+.6*fbm(q*5.+uT*3.)),0.,1.));
+  vec4 b=bubbles(q,mix(.35,1.,a)); c=mix(c,b.rgb,b.a*(1.-smoothstep(3.,4.1,uT)));
   c=hem(q,c,uHem);
   outColor=vec4(finish(c,q),1.);
 }`;

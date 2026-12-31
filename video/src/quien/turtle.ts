@@ -65,4 +65,4 @@ vec3 shade(vec3 w,vec3 rd,float t,vec3 bg){
   c+=pow(max(dot(reflect(rd,n),L),0.),40.)*gloss*vec3(.9,1.1,1.1); if(dE<.004) c+=smoothstep(.93,.99,dot(reflect(rd,n),normalize(vec3(.3,.9,-.5))))*1.5;
   return mix(bg,c,exp(-max(t-2.6,0.)*.085));
 }`;
-export const TURTLE = actor(map, shade, { near: 1.2, far: 9, steps: 110, snow: "vec3(.5,.95,1.)*snow(q,.35)" });
+export const TURTLE = actor(map, shade, { near: 1.2, far: 30, steps: 110, snow: "vec3(.5,.95,1.)*snow(q,.35)" });

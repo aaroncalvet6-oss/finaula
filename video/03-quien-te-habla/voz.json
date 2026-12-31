@@ -1,0 +1,12 @@
+{"total": 55, "wav": "03-voz.wav", "words": "src/quien/palabras.json", "speed": 0.92, "breath": 0.16,
+ "lines": [
+  [0.6, "Me soltaste en el mar. Adivina hasta dónde voy a llegar.", "Me soltaste | en el mar. | Adivina hasta dónde | voy a llegar."],
+  [4.2, "Aquí aún hay luz. Una tortuga se me acerca. Me ha confundido con su comida.", "Aquí aún hay luz. | Una tortuga | se me acerca. | Me ha confundido | con su comida."],
+  [9.4, "El récord de buceo en el mar está aquí. Bajar le costó doce minutos. Volver, casi quince horas. Yo no voy a volver.", "El récord de buceo | en el mar | está aquí. | Bajar le costó | 12 minutos. | Volver, | casi 15 horas. | Yo no voy | a volver."],
+  [17.1, "Mil metros. Aquí se acaba el sol.", "1.000 metros. | Aquí se acaba | el sol."],
+  [20.7, "A esta profundidad descansa el Titanic. Él tampoco quería estar aquí.", "A esta profundidad | descansa el Titanic. | Él tampoco quería | estar aquí."],
+  [26.5, "El pez más profundo jamás filmado nadaba aquí. Más abajo, nadie me mira.", "El pez más profundo | jamás filmado | nadaba aquí. | Más abajo, | nadie me mira."],
+  [37.4, "Diez_mil_ochocientos_noventa_y_ocho metros. Ya no se puede caer mucho más. Y entonces, alguien enciende la luz.", "10.898 metros. | Ya no se puede | caer mucho más. | Y entonces, | alguien enciende | la luz."],
+  [46.4, "Soy tu bolsa de plástico. Me usaste cinco minutos.", "Soy tu bolsa | de plástico. | Me usaste | 5 minutos."],
+  [50.7, "Y no soy la primera. Ni la última.", "Y no soy | la primera. | Ni la última."]
+ ]}

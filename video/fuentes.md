@@ -57,3 +57,17 @@ las edades. «Pantallas» suma televisión y vídeos, informática y S-3.
 
 Licencias narrativas: la caída une lugares de océanos distintos; una bolsa real tarda mucho más en
 hundirse; a 3.800 y 8.336 m solo se vería con la luz añadida para la escena.
+
+## 04 · La mano de Dios: 3 puntos. El gol del siglo: 0
+
+Marcador reconstruido gol a gol con `scripts/goles.py` (31/12/2026): 1.068 partidos masculinos, todos con
+el resultado oficial. Fuentes: [jfjelstul/worldcup](https://github.com/jfjelstul/worldcup) (1930-2022) y
+[openfootball/worldcup.json](https://github.com/openfootball/worldcup.json) (2026).
+
+| Id | Dato | Estado |
+| --- | --- | --- |
+| G-1 | 3.028 goles: 2.720 hasta 2022 y 308 en 2026. Incluyen 68 en propia, que no puntúan | Calculado |
+| G-2 | Goles, decisivos y puntos: Messi 21, 14, 28; Mbappé 22, 11, 24; Gerd Müller 14, 8, 21; Ronaldo Nazário 15, 8, 19; Paolo Rossi 9, 8, 19; Cristiano 11, 8, 9 | Calculado, igual que en el guion |
+| G-3 | Cristiano: puesto 37 empatado si solo cuentan los puntos; 38 (empatado con Klinsmann) con el desempate por goles, detrás de Fontaine (13 goles, 9 puntos) | **Por decidir** |
+| G-4 | Argentina-Inglaterra, 22/06/1986, cuartos: 1-0 en el 51 (3 puntos) y 2-0 en el 55 (0 puntos) | Verificado en la fuente |
+| G-5 | Ronaldo hizo el 1-0 de la final de 2002; el último gol de Müller fue el 2-1 de la final de 1974; Cristiano solo tiene un gol en eliminatorias (Croacia, dieciseisavos de 2026) | Verificado en la fuente |

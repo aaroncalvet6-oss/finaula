@@ -39,3 +39,21 @@ Método: años por tramo de edad: 0-9 (10), 10-15 (6), 16-24 (9), 25-44 (20), 45
 (19,05). La encuesta no cubre a los menores de 10 años: se les asignan los valores del grupo de
 10-15, con 0 minutos de trabajo y de tareas. S-3 no se publica por edad: se usa la media a todas
 las edades. «Pantallas» suma televisión y vídeos, informática y S-3.
+
+## 03 · ¿Quién te habla?
+
+| Id | Dato | Fuente | Estado |
+| --- | --- | --- | --- |
+| Q-1 | Hallaron restos de plástico a 10.898 m en la fosa de las Marianas | [Wikipedia, Marine debris](https://en.wikipedia.org/wiki/Marine_debris), que cita a Chiba et al., Marine Policy (2018) | Verificado (31/12/2026) |
+| Q-2 | Ese resto era una bolsa, grabada en 1998 | [Mongabay](https://news.mongabay.com/2018/06/the-plastic-crisis-sinks-to-a-new-low-in-the-deep-sea/) y [WHOI](https://www.whoi.edu/how-deep-do-marine-plastics-go/) | Leído solo en el buscador: las páginas no se abren aquí |
+| Q-3 | Récord Guinness de buceo con botella: 332,35 m, Ahmed Gabr, mar Rojo, 18/09/2014 | [Guinness](https://www.guinnessworldrecords.com/world-records/deepest-scuba-dive-(male)) | Verificado (31/12/2026) |
+| Q-4 | Unos 12 minutos para bajar y casi 15 horas para volver | [Guinness, noticia de 2014](https://www.guinnessworldrecords.com/news/2014/9/ahmed-gabr-breaks-record-for-deepest-scuba-dive-at-more-than-1000-feet-60537.html) | Verificado (31/12/2026) |
+| Q-5 | Bartłomiej Pitala bajó a 338 m con reciclador en una cueva de Macedonia del Norte (16/10/2026) | [Wikipedia, Deep diving](https://en.wikipedia.org/wiki/Deep_diving) | Verificado (31/12/2026). **Contradice el guion** |
+| Q-6 | Por debajo de 1.000 m no llega la luz del sol | [NOAA](https://oceanservice.noaa.gov/facts/light_travel.html) | Verificado (31/12/2026) |
+| Q-7 | El Titanic está a unos 3.800 m | [Wikipedia](https://en.wikipedia.org/wiki/Wreck_of_the_Titanic) | Verificado (31/12/2026) |
+| Q-8 | Pez grabado a mayor profundidad: 8.336 m, un Pseudoliparis joven y muy pequeño | [Museo de Historia Natural de Londres](https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html) | Verificado (31/12/2026) |
+| Q-9 | Las tortugas confunden a menudo las bolsas con medusas | [NOAA Fisheries](https://www.fisheries.noaa.gov/feature-story/what-can-you-do-help-sea-turtles) | Verificado (31/12/2026) |
+| Q-10 | Una bolsa se usa 12 minutos de media | [Wikipedia, Plastic bag](https://en.wikipedia.org/wiki/Plastic_bag) | Verificado (31/12/2026). «Cinco minutos» no tiene fuente |
+
+Licencias narrativas: la caída une lugares de océanos distintos; una bolsa real tarda mucho más en
+hundirse; a 3.800 y 8.336 m solo se vería con la luz añadida para la escena.

@@ -1,7 +1,7 @@
 import { actor } from "./water";
 /** 22-29 s. Bow of a huge wreck, uncovered by drifting bioluminescent lights. */
 const map = /* glsl */ `
-uniform vec3 uPos; uniform vec3 uTurn; uniform vec4 uLamp[6];
+uniform vec3 uPos; uniform vec3 uTurn; uniform vec4 uLamp[6]; uniform float uSeen;
 vec3 local(vec3 p){ p-=uPos; p.xz=rot(uTurn.y)*p.xz; p.xy=rot(uTurn.z)*p.xy; return p; }
 float deck(float z){ return 1.55+.020*pow(max(0.,9.-z),1.55); }
 // Half beam: sharp stem, wider towards the deck.
@@ -42,7 +42,7 @@ vec3 shade(vec3 w,vec3 rd,float t,vec3 bg){
   float ao=clamp(map(w+n*.3)/.22,.2,1.); c*=ao;
   // Cold rim light against the dark water.
   float fr=pow(1.-max(dot(n,-rd),0.),4.); c+=vec3(.010,.055,.085)*fr*(.5+.5*n.y)*1.6; c+=a*vec3(.012,.04,.06)*(.6+.4*n.y);
-  return mix(vec3(.0004,.003,.006),c,exp(-t*.055));
+  return mix(bg,mix(vec3(.0004,.003,.006),c,exp(-t*.055)),uSeen);
 }`;
 const extra = /* glsl */ `
   float far_=hit?t:60.;

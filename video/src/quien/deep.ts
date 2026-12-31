@@ -11,8 +11,8 @@ export const BOTTOM = /* glsl */ `
 uniform vec4 uLampA, uLampB; uniform float uSince, uGlow;
 float ground(vec2 p){ return .13*fbm(p*.7+3.)+.04*fbm(p*3.)-.08; }
 void main(){
-  vec2 q=screen(); vec3 rd=ray(q); vec3 eye=vec3(0.,.34,0.); vec3 c=vec3(.0004,.0014,.0026); float t=.15, far_=40.; bool hit=false;
-  for(int i=0;i<170;i++){ vec3 p=eye+rd*t; float d=p.y-ground(p.xz); if(d<.0015*t){ hit=true; break; } t+=max(d*.6,.0012*t); if(t>32.) break; }
+  vec2 q=screen(); vec3 rd=ray(q); vec3 eye=vec3(0.,.34,0.); vec3 c=vec3(.0004,.0014,.0026); float t=rd.y<-.0075?(eye.y-.09)/-rd.y:99., far_=40.; bool hit=false;
+  for(int i=0;i<170;i++){ if(t>32.) break; vec3 p=eye+rd*t; float d=p.y-ground(p.xz); if(d<.0015*t){ hit=true; break; } t+=max(d*.6,.0012*t); if(t>32.) break; }
   vec4 L[2]; L[0]=uLampA; L[1]=uLampB;
   if(hit){ far_=t; vec3 sea=c; vec3 p=eye+rd*t; float e=.01+.004*t, h=ground(p.xz); vec3 n=normalize(vec3(h-ground(p.xz+vec2(e,0.)),e,h-ground(p.xz+vec2(0.,e)))); vec3 a=vec3(.42,.38,.31)*(.7+.6*n2(p.xz*30.));
     c+=a*vec3(.010,.020,.026)*uGlow*exp(-t*.35);

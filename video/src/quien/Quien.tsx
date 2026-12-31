@@ -69,8 +69,8 @@ const Open = ({ t }: { t: number }) => <Quad frag={OPEN} uniforms={{ ...useCommo
 
 const Wreck = ({ t }: { t: number }) => {
   const u = t - 20.2, y = -9 * (1 - ease(u / 2.1)) + 0.12 * u + 5 * Math.max(0, t - 24.9) ** 2;
-  const lamp = (x: number, h: number, z: number, s: number, on: number, k: number) => new THREE.Vector4(x + 0.35 * Math.sin(t * 0.5 + k), h + y * (y > 0 ? 1 : 0.25) + 0.25 * Math.sin(t * 0.8 + k * 2), z, 1.7 * s * ease((t - on) / 0.9) * (0.85 + 0.15 * Math.sin(t * 2.3 + k)));
-  return <Quad frag={WRECK} uniforms={{ ...useCommon(t), uPos: v3(0.75, -1.5 + y, 7.6), uTurn: v3(0, 0.55, 0.06),
+  const lamp = (x: number, h: number, z: number, s: number, on: number, k: number) => new THREE.Vector4(x + 0.35 * Math.sin(t * 0.5 + k), h + y * (y > 0 ? 1 : 0.25) + 0.25 * Math.sin(t * 0.8 + k * 2), z, 1.7 * s * ease((t - on) / 0.9) * (1 - ease((t - 25.1) / 0.85)) * (0.85 + 0.15 * Math.sin(t * 2.3 + k)));
+  return <Quad frag={WRECK} uniforms={{ ...useCommon(t), uPos: v3(0.75, -1.5 + y, 7.6), uTurn: v3(0, 0.55, 0.06), uSeen: 1 - ease((t - 25) / 0.9),
     uLamp: [lamp(-1.5, 0.6, 5.6, 1.1, 20.5, 0), lamp(1.7, 1.3, 7.4, 1, 21.0, 1), lamp(0.5, -1.3, 5.4, 0.8, 21.6, 2), lamp(2.8, -0.4, 8.6, 1.2, 22.2, 3), lamp(-0.4, 2.5, 7.6, 0.9, 22.7, 4), lamp(3.7, 2.6, 11.5, 1.5, 23.1, 5)] }} />;
 };
 

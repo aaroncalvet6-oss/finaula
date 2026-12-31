@@ -5,7 +5,7 @@ float ground(vec2 p){ return .11*fbm(p*.9+3.)+.035*fbm(p*4.)+.012*n2(p*17.)-.06;
 float cone_(vec3 p){ vec3 v=normalize(p-uLight), a=normalize(uSpot-uLight); float c=acos(clamp(dot(v,a),-1.,1.))/uWide; return exp(-pow(c,3.2)*1.1); }
 void main(){
   vec2 q=screen(); vec3 rd=uCam*normalize(vec3(q,uFoc)); vec3 c=vec3(.0004,.0014,.0026); float far_=40.;
-  float t=.2; bool hit=false; for(int i=0;i<90;i++){ vec3 p=uEye+rd*t; float d=p.y-ground(p.xz); if(d<.002*t){ hit=true; break; } t+=d*.7; if(t>26.) break; }
+  float t=rd.y<-.03?max(.2,(uEye.y-.10)/-rd.y):99.; bool hit=false; for(int i=0;i<90;i++){ if(t>26.) break; vec3 p=uEye+rd*t; float d=p.y-ground(p.xz); if(d<.002*t){ hit=true; break; } t+=d*.7; if(t>26.) break; }
   if(hit){ far_=t; vec3 p=uEye+rd*t; float e=.012+.003*t; float h=ground(p.xz); vec3 n=normalize(vec3(h-ground(p.xz+vec2(e,0.)),e*.8,h-ground(p.xz+vec2(0.,e))));
     vec3 l=uLight-p; float r=length(l); l/=r; vec3 a=mix(vec3(.44,.40,.33),vec3(.60,.57,.50),fbm(p.xz*3.)); a*=.72+.5*n2(p.xz*46.)*n2(p.xz*21.+4.)+.12;
     // Soft shadows of what lies on the mud.

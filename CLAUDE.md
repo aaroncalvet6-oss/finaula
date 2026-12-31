@@ -144,3 +144,39 @@ If styles look stale in dev, delete `.next/` and restart.
   stay **Pendiente** in `docs/fuentes.md`; the owner verifies them and sends the links.
 - Use `executablePath: '/opt/pw-browsers/chromium'` if the Playwright version needs it. Never run
   `playwright install`.
+
+## Vertical video studio (Remotion)
+
+Applies only to video work, never to the website. The owner's rules, kept in their own words:
+
+- Formato: 1080x1920, 30 fps, MP4, 30-45 segundos.
+- Gancho: movimiento desde el primer fotograma y una pregunta de 8 palabras como máximo. Sin intro
+  ni logo.
+- Ritmo: algo cambia cada 2-3 segundos. La respuesta llega al final y el último fotograma enlaza
+  con el primero.
+- Zona segura: sin texto en los 250 px de arriba, los 400 px de abajo ni los 150 px de la derecha.
+- Subtítulos grandes, sincronizados con la voz.
+- Voz: usar la grabación del propietario (`public/voz.mp3`). Si no existe, proponer una voz
+  sintética y decir coste y licencia antes de instalarla.
+- Sonido: efectos generados por código. Nada con derechos de autor.
+- Datos: cada cifra con su fuente en `fuentes.md`. Sin fuente, no se usa.
+- Originalidad: sin marcas, personajes conocidos ni personas reales. Cada vídeo con idea,
+  estructura y final distintos.
+- Flujo: enseñar guion y storyboard y esperar el visto bueno. Luego animar, revisar 6 fotogramas,
+  corregir textos cortados y renderizar.
+- Entrega: el MP4 y un texto con 3 títulos, descripción y 5 hashtags para cada red.
+
+Channel profile (**pending**: the owner has not filled these in; ask before writing a script):
+
+- Tema: pendiente
+- Tono: pendiente
+- Colores (3): pendiente
+- Público: pendiente
+
+How this fits in the repo:
+
+- Remotion lives in its own `video/` folder with its own `package.json`. The paths above are
+  relative to it (`video/public/voz.mp3`, `video/fuentes.md`). Anything in the root `public/` would
+  be published on the website.
+- The voice recording and rendered MP4s are personal or heavy files: git-ignore them, never commit
+  them, and send the MP4 to the owner in the chat.

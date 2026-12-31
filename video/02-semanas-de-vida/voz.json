@@ -1,0 +1,57 @@
+{
+ "total": 36,
+ "wav": "02-voz.wav",
+ "words": "src/semanas/palabras.json",
+ "lines": [
+  [
+   0.1,
+   "¿Toda tu vida cabe en esta pantalla?",
+   "¿Toda tu vida cabe en esta pantalla?"
+  ],
+  [
+   3.0,
+   "Cada punto es una semana. Son cuatro_mil_trescientas_ochenta_y_seis.",
+   "Cada punto | es una semana. | Son 4.386."
+  ],
+  [
+   7.5,
+   "Dormir se lleva mil_seiscientas_setenta_y_una.",
+   "Dormir se lleva | 1.671."
+  ],
+  [
+   10.6,
+   "Trabajar, trescientas_setenta_y_seis.",
+   "Trabajar, 376."
+  ],
+  [
+   13.2,
+   "Las pantallas, quinientas_siete. Más que el trabajo.",
+   "Las pantallas, 507. | Más que el trabajo."
+  ],
+  [
+   17.0,
+   "Las tareas de casa, trescientas_noventa_y_cuatro.",
+   "Las tareas de casa, | 394."
+  ],
+  [
+   20.2,
+   "Y comer, asearte, estudiar y moverte, otras novecientas_cuatro.",
+   "Y comer, asearte, | estudiar y moverte, | otras 904."
+  ],
+  [
+   24.4,
+   "Libres, quedan quinientas_treinta_y_cuatro. Unos diez años.",
+   "Libres, quedan 534. | Unos diez años."
+  ],
+  [
+   28.4,
+   "Y no llegan todas juntas. Llegan de una en una.",
+   "Y no llegan | todas juntas. | Llegan de una en una."
+  ],
+  [
+   32.6,
+   "Este es el de esta semana.",
+   "Este es el | de esta semana."
+  ]
+ ]
+}

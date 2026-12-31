@@ -226,8 +226,8 @@ export const Space = ({ time: t, tex }: { time: number; tex: Tex }) => {
   const rocks = useMemo(rockGeometry, []);
   const view = new THREE.Vector3();
   cam.updateMatrixWorld();
-  const near01 = keys(t, [[34.5, 0], [T.back, 1]], Easing.in(Easing.cubic));
-  view.set(0.55 * (1 - near01), 0.35 * (1 - near01), -(3.2 - 2.15 * near01)).applyMatrix4(cam.matrixWorld);
+  const near01 = keys(t, [[34.2, 0], [T.back - 0.1, 1]], Easing.inOut(Easing.quad));
+  view.set(2.9 * (1 - near01), 1.2 * (1 - near01), -(4.6 - 3.55 * near01)).applyMatrix4(cam.matrixWorld);
 
   return (
     <>
@@ -252,7 +252,7 @@ export const Space = ({ time: t, tex }: { time: number; tex: Tex }) => {
           <ringGeometry args={[1.6, 3.3, 200, 1]} />
         </mesh>
       )}
-      {t > 34.5 && (
+      {t > 34.2 && (
         <mesh material={boulderMat} position={view} quaternion={cam.quaternion.clone().multiply(boulderSpin)} scale={[0.92, 1.0, 0.85]}>
           <sphereGeometry args={[1, 96, 64]} />
         </mesh>

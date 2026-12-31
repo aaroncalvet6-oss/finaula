@@ -13,3 +13,4 @@ Generated files are git-ignored. To rebuild video 01 from a fresh clone, inside 
 5. Sound: `python scripts/sonido.py`.
 6. Review frames: `node scripts/stills.mjs OUT_DIR 0.4 0 5 14.8`.
 7. Render: `npx remotion render src/index.ts Luna400 out/luna-400-km.mp4 --concurrency=4 --crf=17`.
+8. Export for the platforms: `sh scripts/exportar.sh out/luna-400-km.mp4 out/video-01-luna-400-km.mp4`.

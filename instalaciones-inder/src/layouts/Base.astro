@@ -1,0 +1,88 @@
+---
+import "@fontsource-variable/archivo/wdth.css";
+import fuente from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+import "../styles/global.css";
+import type { ImageMetadata } from "astro";
+import { negocio, direccionCompleta, enlaceMapa } from "../data/negocio";
+import { PUBLICADA } from "../data/publicacion";
+import { rellenar, idiomas, type Idioma } from "../textos";
+
+interface Props {
+  idioma: Idioma;
+  titulo: string;
+  descripcion: string;
+  schema?: Record<string, unknown>;
+  indexable?: boolean;
+}
+const { idioma, titulo, descripcion, schema, indexable = true } = Astro.props;
+const t = idiomas[idioma].textos;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const imagen = new URL("/og.png", Astro.site).href;
+
+const logos = import.meta.glob<{ default: ImageMetadata }>("../assets/logo/*.{svg,png,webp,jpg}", { eager: true });
+const logo = negocio.logo ? logos[`../assets/logo/${negocio.logo}`]?.default : undefined;
+if (negocio.logo && !logo) throw new Error(`No existe src/assets/logo/${negocio.logo}`);
+---
+
+<!doctype html>
+<html lang={t.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {(!PUBLICADA || !indexable) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonica} />
+    <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#eef3f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:site_name" content={negocio.nombreCorto} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={rellenar(t.meta.imagenAlt)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")} />}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{t.comun.saltar}</a>
+    <header class="cabecera">
+      <div class="marco">
+        <a class="marca rotulo" href="/">
+          {logo ? <img src={logo.src} width={logo.width} height={logo.height} alt={negocio.nombre} /> : negocio.nombre}
+        </a>
+        <a class="boton boton-llamar" href={negocio.telefono.enlace}>
+          {t.comun.llamar}<span class="numero">{` ${negocio.telefono.visible}`}</span>
+        </a>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="pie">
+      <div class="marco">
+        <div>
+          <p class="rotulo">{negocio.nombre}</p>
+          <address>{direccionCompleta}</address>
+          {negocio.fundacion && <p>{rellenar(t.pie.desde)}</p>}
+        </div>
+        <nav aria-label={t.pie.legal}>
+          <ul>
+            <li><a href="/aviso-legal/">{idiomas[idioma].legal.aviso.titulo}</a></li>
+            <li><a href="/privacidad/">{idiomas[idioma].legal.privacidad.titulo}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+    <nav class="barra" aria-label={t.comun.contactoRapido}>
+      <a class="boton boton-llamar" href={negocio.telefono.enlace}>{t.comun.llamar}</a>
+      <a class="boton boton-linea" href={enlaceMapa} rel="noopener">{t.comun.comoLlegar}</a>
+    </nav>
+  </body>
+</html>

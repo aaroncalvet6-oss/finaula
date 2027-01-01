@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import TextoConHuecos from "./TextoConHuecos.astro";
+import { negocio } from "../data/negocio";
+import { idiomas, rellenar, type Idioma } from "../textos";
+
+interface Props {
+  idioma: Idioma;
+  pagina: "aviso" | "privacidad";
+}
+const { idioma, pagina } = Astro.props;
+const { titulo, descripcion, secciones } = idiomas[idioma].legal[pagina];
+---
+
+<Base idioma={idioma} titulo={`${titulo} | ${negocio.nombreCorto}`} descripcion={rellenar(descripcion)}>
+  <article class="marco"><div class="texto">
+    <h1>{titulo}</h1>
+    {
+      secciones.map((seccion) => (
+        <section>
+          <h2>{seccion.titulo}</h2>
+          {seccion.parrafos?.map((parrafo) => <p><TextoConHuecos plantilla={parrafo} /></p>)}
+          {seccion.lista && <ul>{seccion.lista.map((linea) => <li><TextoConHuecos plantilla={linea} /></li>)}</ul>}
+        </section>
+      ))
+    }
+  </div></article>
+</Base>

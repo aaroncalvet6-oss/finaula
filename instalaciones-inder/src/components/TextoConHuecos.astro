@@ -1,0 +1,10 @@
+---
+import { trocear } from "../textos";
+
+interface Props {
+  plantilla: string;
+}
+const trozos = trocear(Astro.props.plantilla);
+---
+
+{trozos.map(({ texto, falta }) => (falta ? <mark class="falta">{texto}</mark> : texto))}

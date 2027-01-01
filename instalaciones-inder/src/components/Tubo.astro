@@ -1,0 +1,229 @@
+---
+/**
+ * La tubería de cobre. Cada pieza es un SVG y todas miden en diámetros de tubo (--d),
+ * así que encajan entre sí a cualquier ancho.
+ *   recto   tramo vertical que ocupa todo el alto de su bloque
+ *   puente  cruza de un lado a otro con dos codos (haciaIzquierda lo refleja)
+ *   ramal   derivación corta hacia un servicio o un paso
+ *   bajante derivación vertical, bajo un puente
+ *   tuercas las dos roscas de la llave de paso
+ *   roseta  embellecedor donde el tubo entra en el pie
+ */
+interface Props {
+  tipo: "recto" | "puente" | "ramal" | "bajante" | "tuercas" | "roseta";
+  haciaIzquierda?: boolean;
+}
+const { tipo, haciaIzquierda = false } = Astro.props;
+---
+
+{
+  tipo === "recto" && (
+    <svg class="tubo recto" viewBox="0 0 20 10" preserveAspectRatio="none" aria-hidden="true">
+      <rect class="sombra" width="20" height="10" />
+      <rect class="cobre" x="2" width="16" height="10" />
+      <rect class="brillo" x="6" width="3" height="10" />
+    </svg>
+  )
+}
+{
+  tipo === "puente" && (
+    <div class:list={["tubo", "puente", { reflejado: haciaIzquierda }]} aria-hidden="true">
+      <svg class="largo" viewBox="0 0 10 20" preserveAspectRatio="none">
+        <rect class="sombra" width="10" height="20" />
+        <rect class="cobre" y="2" width="10" height="16" />
+        <rect class="brillo" y="11" width="10" height="3" />
+      </svg>
+      <svg class="codo codo-a" viewBox="0 0 60 60">
+        <path class="t-sombra" d="M10 0V10A40 40 0 0 0 50 50H60" />
+        <path class="t-cobre" d="M10 0V10A40 40 0 0 0 50 50H60" />
+        <path class="t-brillo" d="M7.5 0V10A42.5 42.5 0 0 0 50 52.5H60" />
+        <rect class="sombra" x="-3" y="1" width="26" height="9" rx="2" />
+        <rect class="sombra" x="50" y="37" width="9" height="26" rx="2" />
+      </svg>
+      <svg class="codo codo-b" viewBox="0 0 60 60">
+        <path class="t-sombra" d="M0 10H10A40 40 0 0 1 50 50V60" />
+        <path class="t-cobre" d="M0 10H10A40 40 0 0 1 50 50V60" />
+        <path class="t-brillo" d="M0 12.5H10A37.5 37.5 0 0 1 47.5 50V60" />
+        <rect class="sombra" x="1" y="-3" width="9" height="26" rx="2" />
+        <rect class="sombra" x="37" y="50" width="26" height="9" rx="2" />
+      </svg>
+    </div>
+  )
+}
+{
+  (tipo === "ramal" || tipo === "bajante") && (
+    <div class:list={["tubo", tipo]} aria-hidden="true">
+      <svg class="brazo" viewBox={tipo === "ramal" ? "0 0 10 12" : "0 0 12 10"} preserveAspectRatio="none">
+        <rect class="sombra" width={tipo === "ramal" ? 10 : 12} height={tipo === "ramal" ? 12 : 10} />
+        {tipo === "ramal" ? (
+          <rect class="cobre" y="1.5" width="10" height="9" />
+        ) : (
+          <rect class="cobre" x="1.5" width="9" height="10" />
+        )}
+      </svg>
+      <svg class="te" viewBox="0 0 26 34">
+        <rect class="sombra" width="26" height="34" rx="3" />
+        <rect class="cobre" x="3" y="7" width="20" height="20" />
+      </svg>
+      <svg class="tapon" viewBox="0 0 8 18" preserveAspectRatio="none">
+        <rect class="sombra" width="8" height="18" rx="2" />
+      </svg>
+    </div>
+  )
+}
+{
+  tipo === "tuercas" && (
+    <div class="tubo tuercas" aria-hidden="true">
+      <svg class="cuerpo" viewBox="0 0 34 10" preserveAspectRatio="none">
+        <rect class="sombra" width="34" height="10" />
+        <rect class="cobre" x="3" width="28" height="10" />
+        <rect class="brillo" x="10" width="4" height="10" />
+      </svg>
+      {["arriba", "abajo"].map((lado) => (
+        <svg class={lado} viewBox="0 0 48 36">
+          <rect class="sombra" width="48" height="36" rx="3" />
+          <rect class="cobre" x="12" y="3" width="24" height="30" />
+          <rect class="brillo" x="16" y="3" width="5" height="30" />
+        </svg>
+      ))}
+    </div>
+  )
+}
+{
+  tipo === "roseta" && (
+    <svg class="tubo roseta" viewBox="0 0 60 14" aria-hidden="true">
+      <path class="sombra" d="M0 14V10Q0 4 8 4H14V0H46V4H52Q60 4 60 10V14Z" />
+      <rect class="cobre" x="4" y="8" width="52" height="3" rx="1.5" />
+    </svg>
+  )
+}
+
+<style is:global>
+  .tubo {
+    pointer-events: none;
+  }
+  .tubo,
+  .tubo svg {
+    position: absolute;
+    display: block;
+    overflow: visible;
+  }
+  .tubo .sombra, svg.tubo .sombra { fill: var(--cobre-sombra); }
+  .tubo .cobre, svg.tubo .cobre { fill: var(--cobre); }
+  .tubo .brillo, svg.tubo .brillo { fill: var(--cobre-brillo); }
+  .codo path { fill: none; }
+  .codo .t-sombra { stroke: var(--cobre-sombra); stroke-width: 20; }
+  .codo .t-cobre { stroke: var(--cobre); stroke-width: 16; }
+  .codo .t-brillo { stroke: var(--cobre-brillo); stroke-width: 3; }
+
+  .recto {
+    top: -1px;
+    width: var(--d);
+    height: calc(100% + 2px);
+  }
+  .izq > .recto { left: var(--margen); }
+  .der > .recto { right: var(--margen); transform: scaleX(-1); }
+
+  .tubo.puente {
+    position: relative;
+    height: calc(5 * var(--d));
+    margin-inline: var(--margen);
+  }
+  .puente.reflejado { transform: scaleX(-1); }
+  .puente .largo {
+    top: calc(2 * var(--d));
+    left: calc(3 * var(--d) - 2px);
+    width: calc(100% - 6 * var(--d) + 4px);
+    height: var(--d);
+  }
+  .puente .codo { width: calc(3 * var(--d)); height: calc(3 * var(--d)); }
+  .puente .codo-a { top: 0; left: 0; }
+  .puente .codo-b { top: calc(2 * var(--d)); right: 0; }
+
+  .ramal {
+    top: var(--ramal-alto);
+    left: calc(-1 * (var(--hueco) + var(--d)));
+    width: calc(var(--hueco) + var(--d) - 7px);
+    height: calc(0.6 * var(--d));
+  }
+  .ramal .brazo { left: var(--d); width: calc(100% - var(--d)); height: 100%; }
+  .ramal .te {
+    left: calc(-0.15 * var(--d));
+    top: 50%;
+    width: calc(1.3 * var(--d));
+    height: calc(1.7 * var(--d));
+    margin-top: calc(-0.85 * var(--d));
+  }
+  .ramal .tapon { right: 0; top: -20%; width: calc(0.3 * var(--d)); height: 140%; }
+
+  .tuercas { inset: 0 auto 0 calc(var(--margen) - 0.7 * var(--d)); width: calc(2.4 * var(--d)); }
+  .tuercas svg { width: 100%; }
+  .tuercas .cuerpo { top: var(--d); left: 15%; width: 70%; height: calc(100% - 2 * var(--d)); }
+  .tuercas .arriba { top: calc(0.5 * var(--d)); }
+  .tuercas .abajo { bottom: calc(0.5 * var(--d)); }
+
+  .roseta {
+    bottom: 0;
+    right: calc(var(--margen) - var(--d));
+    width: calc(3 * var(--d));
+  }
+
+  .bajante { display: none; }
+  @media (min-width: 900px) {
+    .pasos .ramal { display: none; }
+    .bajante {
+      display: block;
+      top: calc(-2 * var(--d) - 25px);
+      left: 0.35rem;
+      width: calc(0.6 * var(--d));
+      height: calc(2 * var(--d) + 15px);
+    }
+    .bajante .brazo { width: 100%; height: 100%; }
+    .bajante .te {
+      left: 50%;
+      top: calc(-1 * var(--d));
+      width: calc(1.3 * var(--d));
+      height: calc(1.7 * var(--d));
+      margin-left: calc(-0.65 * var(--d));
+      margin-top: calc(-0.35 * var(--d));
+      transform: rotate(90deg);
+    }
+    .bajante .tapon { left: -20%; bottom: 0; width: 140%; height: calc(0.3 * var(--d)); }
+  }
+
+  /*
+   * La tubería se dibuja sola: la de la portada al cargar, el resto al bajar.
+   * Sin JavaScript. Si el navegador no sabe o la persona pide menos movimiento, se ve entera.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .portada .tubo { animation: bajar 0.35s linear backwards; }
+    .portada .puente { animation-name: cruzar; animation-duration: 0.6s; animation-delay: 0.3s; }
+    .portada .llave .tubo { animation-delay: 0.9s; animation-duration: 0.25s; }
+    .portada .bajo .tubo { animation-delay: 1.15s; }
+
+    @supports (animation-timeline: view()) and (animation-range: entry-crossing 0% entry-crossing 100%) {
+      .seccion .tubo {
+        animation: bajar linear both;
+        animation-timeline: view(block 0% 14%);
+        animation-range: entry-crossing 0% entry-crossing 100%;
+      }
+      .seccion .puente { animation-name: cruzar; animation-range: entry-crossing 0% entry-crossing 220%; }
+      .seccion .ramal { animation-name: cruzar; animation-range: entry-crossing 0% entry-crossing 600%; }
+      .contacto .tubo { animation-timeline: view(block 0% 0%); }
+      /* En móvil este tramo ya se ve al cargar: sigue el turno de la portada. */
+      .servicios .titulo .tubo {
+        animation: bajar 0.35s 1.5s linear backwards;
+        animation-timeline: auto;
+        animation-range: normal;
+      }
+    }
+  }
+  @keyframes bajar {
+    from { clip-path: inset(-12px -12px 100% -12px); }
+    to { clip-path: inset(-12px); }
+  }
+  @keyframes cruzar {
+    from { clip-path: inset(-12px 100% -12px -12px); }
+    to { clip-path: inset(-12px); }
+  }
+</style>

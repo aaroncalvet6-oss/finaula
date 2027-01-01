@@ -1,0 +1,34 @@
+---
+import Tubo from "./Tubo.astro";
+import { negocio } from "../data/negocio";
+import type { Textos } from "../textos";
+
+interface Props {
+  t: Textos;
+}
+const { t } = Astro.props;
+---
+
+<section class="seccion pasos" aria-labelledby="pasos">
+  <div class="bloque der titulo">
+    <Tubo tipo="recto" />
+    <h2 id="pasos">{t.pasos.titulo}</h2>
+    {!negocio.confirmado.pasos && <p class="borrador">{t.comun.borrador}</p>}
+  </div>
+  <Tubo tipo="puente" haciaIzquierda />
+  <div class="bloque izq bajo-puente-pasos">
+    <Tubo tipo="recto" />
+    <ol>
+      {
+        t.pasos.lista.map(({ nombre, frase }, i) => (
+          <li>
+            <Tubo tipo="ramal" />
+            <Tubo tipo="bajante" />
+            <h3>{i + 1}. {nombre}</h3>
+            <p>{frase}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

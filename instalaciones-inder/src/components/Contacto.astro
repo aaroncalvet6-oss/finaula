@@ -1,0 +1,72 @@
+---
+import Tubo from "./Tubo.astro";
+import { negocio, enlaceMapa, enlaceWhatsapp } from "../data/negocio";
+import type { Textos } from "../textos";
+
+interface Props {
+  t: Textos;
+}
+const { t } = Astro.props;
+const { calle, cp, localidad, provincia } = negocio.direccion;
+---
+
+<section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="bloque izq titulo">
+    <Tubo tipo="recto" />
+    <h2 id="titulo-contacto">{t.contacto.titulo}</h2>
+  </div>
+  <Tubo tipo="puente" />
+  <div class="bloque der bajo-puente-contacto">
+    <Tubo tipo="recto" />
+    <Tubo tipo="roseta" />
+    <dl class="datos">
+      <div>
+        <dt>{t.contacto.telefono}</dt>
+        <dd>
+          <a class="boton boton-llamar telefono-grande" href={negocio.telefono.enlace}>{negocio.telefono.visible}</a>
+        </dd>
+      </div>
+      <div>
+        <dt>{t.contacto.direccion}</dt>
+        <dd><address>{calle}<br />{cp} {localidad}, {provincia}</address></dd>
+        <dd><a class="boton boton-linea" href={enlaceMapa} rel="noopener">{t.comun.comoLlegar}</a></dd>
+      </div>
+      {
+        negocio.horario.length > 0 && (
+          <div>
+            <dt>{t.contacto.horario}</dt>
+            <dd class="horas">
+              {negocio.horario.map(({ dias, horas }) => (
+                <Fragment><span>{dias}</span><span>{horas}</span></Fragment>
+              ))}
+            </dd>
+          </div>
+        )
+      }
+      {
+        enlaceWhatsapp && (
+          <div>
+            <dt>{t.contacto.whatsapp}</dt>
+            <dd><a class="boton boton-linea" href={enlaceWhatsapp} rel="noopener">{t.contacto.escribir}</a></dd>
+          </div>
+        )
+      }
+      {
+        negocio.email && (
+          <div>
+            <dt>{t.contacto.email}</dt>
+            <dd><a href={`mailto:${negocio.email}`}>{negocio.email}</a></dd>
+          </div>
+        )
+      }
+      {
+        negocio.zona && (
+          <div>
+            <dt>{t.contacto.zona}</dt>
+            <dd>{negocio.zona}</dd>
+          </div>
+        )
+      }
+    </dl>
+  </div>
+</section>

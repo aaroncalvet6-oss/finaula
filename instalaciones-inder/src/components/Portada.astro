@@ -1,0 +1,39 @@
+---
+import Tubo from "./Tubo.astro";
+import { negocio } from "../data/negocio";
+import { rellenar, type Textos } from "../textos";
+
+interface Props {
+  t: Textos;
+}
+const { t } = Astro.props;
+---
+
+<section class="portada">
+  <div class="bloque der tope">
+    <Tubo tipo="recto" />
+    <h1>{t.hero.titular.map((linea) => <span>{rellenar(linea)}{" "}</span>)}</h1>
+    <p class="entrada">{t.hero.entrada}</p>
+  </div>
+  <Tubo tipo="puente" haciaIzquierda />
+  <div class="bloque izq llave">
+    <Tubo tipo="recto" />
+    <Tubo tipo="tuercas" />
+    <a class="palanca" href={negocio.telefono.enlace}>
+      <span class="eje" aria-hidden="true">
+        <svg viewBox="0 0 30 30">
+          <path d="M8 2.9h14L29 15l-7 12.1H8L1 15z" fill="#eef3f2"></path>
+          <circle cx="15" cy="15" r="5.5" fill="#10302f"></circle>
+        </svg>
+      </span>
+      <span class="aviso">{t.hero.llamada}{" "}</span>
+      <span class="telefono">{negocio.telefono.visible}</span>
+    </a>
+  </div>
+  <div class="bloque izq bajo">
+    <Tubo tipo="recto" />
+    <p>
+      <a href="#resenas"><strong>{rellenar(t.hero.nota)}</strong><br />{rellenar(t.hero.notaDetalle)}</a>
+    </p>
+  </div>
+</section>

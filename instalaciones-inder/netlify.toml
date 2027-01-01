@@ -1,0 +1,5 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# PUBLICADA se cambia en el panel de Netlify (Environment variables), no aquí.

@@ -1,0 +1,40 @@
+---
+/** Hueco para las fotos del negocio. No aparece hasta que haya alguna en negocio.ts. */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Tubo from "./Tubo.astro";
+import { negocio } from "../data/negocio";
+import type { Textos } from "../textos";
+
+interface Props {
+  t: Textos;
+}
+const { t } = Astro.props;
+const archivos = import.meta.glob<{ default: ImageMetadata }>("../assets/fotos/*.{jpg,jpeg,png,webp,avif}", { eager: true });
+const fotos = negocio.fotos.map(({ archivo, descripcion }) => {
+  const imagen = archivos[`../assets/fotos/${archivo}`]?.default;
+  if (!imagen) throw new Error(`No existe src/assets/fotos/${archivo}`);
+  return { imagen, descripcion };
+});
+---
+
+{
+  fotos.length > 0 && (
+    <section class="seccion trabajos" aria-labelledby="trabajos">
+      <div class="bloque izq titulo">
+        <Tubo tipo="recto" />
+        <h2 id="trabajos">{t.trabajos.titulo}</h2>
+      </div>
+      <div class="bloque izq">
+        <Tubo tipo="recto" />
+        <ul>
+          {fotos.map(({ imagen, descripcion }) => (
+            <li>
+              <Image src={imagen} alt={descripcion} widths={[360, 560, 840]} sizes="(min-width: 700px) 45vw, 90vw" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,51 @@
+---
+import Tubo from "./Tubo.astro";
+import { negocio } from "../data/negocio";
+import { rellenar, type Textos } from "../textos";
+
+interface Props {
+  t: Textos;
+}
+const { t } = Astro.props;
+const estrella = "M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z";
+---
+
+<section class="seccion resenas" id="resenas" aria-labelledby="titulo-resenas">
+  <div class="bloque izq titulo">
+    <Tubo tipo="recto" />
+    <h2 id="titulo-resenas">{t.resenas.titulo}</h2>
+    <p class="nota">
+      <span class="cifra rotulo">{negocio.google.nota}{" "}</span>
+      <span class="detalle">
+        <strong>{rellenar(t.resenas.sobre)}{" "}</strong>
+        {rellenar(t.resenas.detalle)}
+      </span>
+    </p>
+  </div>
+  <Tubo tipo="puente" />
+  <div class="bloque der bajo-puente">
+    <Tubo tipo="recto" />
+    <div class="opiniones">
+      {
+        negocio.resenas.map(({ autor, estrellas, texto }) => (
+          <figure class="opinion">
+            <svg class="estrellas" viewBox="0 0 104 20" role="img" aria-label={rellenar(t.resenas.estrellas, { n: String(estrellas) })}>
+              {Array.from({ length: estrellas }, (_, i) => (
+                <path d={estrella} transform={`translate(${i * 21})`} />
+              ))}
+            </svg>
+            <blockquote lang="es">{texto}</blockquote>
+            <figcaption>{autor}</figcaption>
+          </figure>
+        ))
+      }
+      {
+        negocio.google.enlace && (
+          <a class="boton boton-linea" href={negocio.google.enlace} rel="noopener">
+            {t.resenas.enlace}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Portada from "./Portada.astro";
+import Servicios from "./Servicios.astro";
+import Trabajos from "./Trabajos.astro";
+import Resenas from "./Resenas.astro";
+import Pasos from "./Pasos.astro";
+import Contacto from "./Contacto.astro";
+import { schemaNegocio } from "../data/schema";
+import { idiomas, rellenar, type Idioma } from "../textos";
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const { textos: t } = idiomas[idioma];
+---
+
+<Base idioma={idioma} titulo={rellenar(t.meta.titulo)} descripcion={rellenar(t.meta.descripcion)} schema={schemaNegocio}>
+  <div class="marco">
+    <Portada t={t} />
+    <Servicios t={t} />
+    <Trabajos t={t} />
+    <Resenas t={t} />
+    <Pasos t={t} />
+    <Contacto t={t} />
+  </div>
+</Base>

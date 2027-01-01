@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { negocio } from "../data/negocio";
+import { idiomas } from "../textos";
+
+const t = idiomas.es.textos;
+---
+
+<Base idioma="es" titulo={`${t.noEncontrada.titulo} | ${negocio.nombreCorto}`} descripcion={t.noEncontrada.frase} indexable={false}>
+  <div class="marco"><div class="texto">
+    <h1>{t.noEncontrada.titulo}</h1>
+    <p>{t.noEncontrada.frase}</p>
+    <p><a href="/">{t.pie.inicio}</a></p>
+  </div></div>
+</Base>
